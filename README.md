@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./screenshots/d0240bf4-c185-4ecd-88a5-71b95b6cce19.png" width="200" style="border-radius: 12px;">
+</p>
+
 # KENIN
 
 A lightweight Chrome extension that tracks how long you spend on each website. Shows your time today, past week, and all-time in a popup. Only counts time when the tab is active and in focus. All data is stored locally.
