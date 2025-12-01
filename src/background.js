@@ -2,6 +2,15 @@ let currentUrl = null;
 let lastStartTime = null;
 let timerInterval = null;
 
+
+function getWeekString() {
+  const d = new Date();
+  const year = d.getFullYear();
+  const oneJan = new Date(year, 0, 1);
+  const week = Math.ceil((((d - oneJan) / 86400000) + oneJan.getDay() + 1) / 7);
+  return `${year}-W${week}`;
+}
+
 function startTimerFor(url) {
   // stop previous timer
   stopTimer();
@@ -15,12 +24,28 @@ function startTimerFor(url) {
     const elapsed = Date.now() - lastStartTime;
 
     chrome.storage.local.get([currentUrl], (data) => {
+
+      const todayStr = new Date().toDateString();
+      const weekStr = getWeekString();
       const prev = data[currentUrl] || {
         today: 0,
         week: 0,
         all: 0,
-        started: Date.now()  // track first time seen
+        started: Date.now(),  // track first time seen
+        lastUpdatedDay: todayStr,
+        lastUpdatedWeek: weekStr
       };
+      
+
+      if(prev.lastUpdatedDay !== todayStr){
+        prev.today = 0;
+        prev.lastUpdateDay = todayStr;
+      }
+
+      if(prev.lastUpdatedWeek !== weekStr){
+        prev.week = 0;
+        prev.lastUpdatedWeek = weekStr;
+      }
       
       prev.today += elapsed;
       prev.week += elapsed;
