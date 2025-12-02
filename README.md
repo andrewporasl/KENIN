@@ -13,7 +13,7 @@ A lightweight Chrome extension that tracks how long you spend on each website. S
 git clone https://github.com/andrewporasl/KENIN.git
 ```
 
-## 2. Go to Chrome Extension Page
+## 2. Go to the Chrome Extension Page
 
 [Chrome Extensions](chrome://extensions/)
 
