@@ -19,15 +19,16 @@ function startTimerFor(url) {
   lastStartTime = Date.now();
 
   timerInterval = setInterval(() => {
-    if (!currentUrl) return;
+    const capturedUrl = currentUrl;
+    if (!capturedUrl) return;
 
     const elapsed = Date.now() - lastStartTime;
 
-    chrome.storage.local.get([currentUrl], (data) => {
+    chrome.storage.local.get([capturedUrl], (data) => {
 
       const todayStr = new Date().toDateString();
       const weekStr = getWeekString();
-      const prev = data[currentUrl] || {
+      const prev = data[capturedUrl] || {
         today: 0,
         week: 0,
         all: 0,
@@ -35,24 +36,24 @@ function startTimerFor(url) {
         lastUpdatedDay: todayStr,
         lastUpdatedWeek: weekStr
       };
-      
 
-      if(prev.lastUpdatedDay !== todayStr){
+
+      if (prev.lastUpdatedDay !== todayStr) {
         prev.today = 0;
-        prev.lastUpdateDay = todayStr;
+        prev.lastUpdatedDay = todayStr;
       }
 
-      if(prev.lastUpdatedWeek !== weekStr){
+      if (prev.lastUpdatedWeek !== weekStr) {
         prev.week = 0;
         prev.lastUpdatedWeek = weekStr;
       }
-      
+
       prev.today += elapsed;
       prev.week += elapsed;
       prev.all += elapsed;
 
       // Save updated stats
-      chrome.storage.local.set({ [currentUrl]: prev });
+      chrome.storage.local.set({ [capturedUrl]: prev });
     });
 
     lastStartTime = Date.now();
@@ -65,7 +66,7 @@ function stopTimer() {
 }
 
 // Get active tab on load
-chrome.tabs.query({active: true, lastFocusedWindow: true}, (tabs) => {
+chrome.tabs.query({ active: true, lastFocusedWindow: true }, (tabs) => {
   if (tabs[0]) startTimerFor(new URL(tabs[0].url).hostname);
 });
 
@@ -90,7 +91,7 @@ chrome.windows.onFocusChanged.addListener((windowId) => {
   if (windowId === chrome.windows.WINDOW_ID_NONE) {
     stopTimer();
   } else {
-    chrome.tabs.query({active: true, windowId}, (tabs) => {
+    chrome.tabs.query({ active: true, windowId }, (tabs) => {
       if (tabs[0] && tabs[0].url) {
         startTimerFor(new URL(tabs[0].url).hostname);
       }

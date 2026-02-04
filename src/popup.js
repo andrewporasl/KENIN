@@ -32,7 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
         day: "numeric"
       });
 
-      document.getElementById("site-started").innerText = "Started: " + startedDate;
+      const startedElem = document.getElementById("site-started");
+      if (startedElem) startedElem.innerText = "Tracking since " + startedDate;
 
     });
   });
@@ -40,9 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function format(ms) {
-    const sec = Math.floor(ms / 1000);
-    const h = Math.floor(sec / 3600);
-    const m = Math.floor((sec % 3600) / 60);
-    const s = sec % 60;
-    return `${h}h ${m}m ${s}s`;
-  }
+  const sec = Math.floor(ms / 1000);
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return `${h}h ${m}m ${s}s`;
+}

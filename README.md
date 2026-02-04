@@ -28,4 +28,4 @@ It's just a switch at the top right
 
 ## Sample Screenshot
 
-![screenshot](./screenshots/{A82DCA55-5B18-4A79-9CCF-1A2B26027263}.png)
+![screenshot](./screenshots/{722DCA55-5B18-4A79-9CCF-1A2B26027263}.png)
